@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un cielo para ti, feliz 2027</title>
+<meta name="claude:search" content="Tarjeta interactiva de Año Nuevo 2027 en español. Un fuego artificial hecho de miles de caracteres estalla sobre un puente de noche, sus chispas escriben Feliz Año Nuevo 2027, y luego se abre una carta de agradecimiento firmada por Misho y un racimo de doce uvas con deseos. Se toca el cielo para lanzar más fuegos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tócalo con volumen. Hay un cielo encendido para ti. Att: Misho">
+<meta property="og:title" content="Un cielo para ti, feliz 2027">
+<meta property="og:description" content="Ábrelo con volumen. Hay un cielo encendido para ti. Att: Misho">
+<meta name="theme-color" content="#03050d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2303050d'/%3E%3Cg stroke='%23ffd98a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 5v6M16 21v6M5 16h6M21 16h6M8 8l4 4M20 20l4 4M24 8l-4 4M12 20l-4 4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,800;1,400&family=Alegreya+Sans:wght@500;900&family=JetBrains+Mono:wght@400;600&family=Mr+Dafoe&display=swap">
+<style>
+:root{color-scheme:dark;--noche:#03050d;--agua:#071226;--luz:#fff4dc;--oro:#ffd98a;--tenue:#a9b4c9;--coral:#ff6b6b;--cian:#5fd9ee;--verde:#6fe3a5;--violeta:#b48cf2;
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--letra:"Alegreya",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--noche);color:var(--luz);font:19px/1.6 var(--letra);overflow-x:clip}
+#cielo{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:relative}
+h1,h2,p{margin:0}
+h2{font-weight:800;font-size:clamp(34px,6vw,50px);line-height:1.05;text-wrap:balance}
+button{font:500 18px/1 "Alegreya Sans",system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:24px;border:1px solid #ffffff3d;background:#0b1428;color:var(--luz);cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--oro)}
+button.oro{background:var(--oro);color:#1c1204;border-color:var(--oro);font-weight:900}
+button:focus-visible{outline:3px solid var(--cian);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main>
+
+<style>
+#escena{height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column}
+#vista{flex:1;position:relative;cursor:crosshair}
+#intro{position:absolute;inset:0 20px 22%;display:grid;place-content:center;text-align:center;gap:10px;transition:opacity .8s;pointer-events:none}
+#intro h1{font-weight:800;font-size:clamp(36px,9vw,64px);line-height:1.05;text-wrap:balance}
+#cuenta{font:600 clamp(34px,10vw,60px)/1.1 var(--mono);color:var(--oro);font-variant-numeric:tabular-nums}
+#intro p{color:var(--tenue)}
+.ido{opacity:0}
+#diez{position:absolute;inset:0;display:grid;place-content:center;font:900 min(60vw,46vh)/1 "Alegreya Sans",sans-serif;color:var(--luz);pointer-events:none}
+#barra{position:absolute;top:12px;left:16px;right:12px;display:flex;justify-content:space-between;align-items:center;font:400 14px/1.3 var(--mono);color:var(--tenue);pointer-events:none}
+#sonido{pointer-events:auto;min-height:44px;padding:0 16px;font-size:16px;background:#0b1428b3}
+#panel{height:34%;min-height:236px;background:#04070f;border-top:1px solid #1d2a44;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#cab,#pie{display:flex;justify-content:space-between;gap:12px;font:400 13px/1 var(--mono);padding:11px 16px;color:var(--tenue);white-space:nowrap}
+#cab b{font-weight:600;color:var(--cian)}#fase{color:var(--verde);overflow:hidden;text-overflow:ellipsis}
+#pie i{font-style:normal;color:var(--violeta);overflow:hidden}
+#codigo{flex:1;position:relative;overflow:hidden;font:400 13px/21px var(--mono);-webkit-mask:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+#marca{position:absolute;left:0;right:0;top:50%;height:21px;margin-top:-10px;background:#12493c;border-inline:2px solid var(--verde)}
+#lineas{position:absolute;left:0;right:0;top:50%;margin-top:-10px;transition:transform .25s}
+#lineas div{display:flex;height:21px;white-space:pre;color:#56617a}
+#lineas div.ya{color:#dfe7f5}
+#lineas u{text-decoration:none;width:42px;flex:none;text-align:right;padding-right:14px;color:#465069}
+#lineas .ya .k{color:var(--cian)}#lineas .ya .s{color:var(--oro)}#lineas .ya .c{color:#8391ad}
+.capa{position:absolute;inset:0;background:#04070f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:14px 18px;transition:opacity .9s,visibility .9s}
+.capa.fuera{opacity:0;visibility:hidden}
+.capa p{max-width:34em;line-height:1.35;font-size:clamp(18px,4.8vw,22px);text-wrap:balance}
+.firma{font:400 40px/1.1 "Mr Dafoe",cursive;color:var(--oro)}
+.firma small{font:400 20px/1 var(--letra);color:var(--tenue);margin-right:6px}
+.fila{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+@media(min-width:900px){#codigo{font-size:15px}#lineas{padding-left:calc(50% - 360px)}}
+</style>
+<section id="escena" aria-label="Fuegos artificiales de Año Nuevo">
+  <div id="vista">
+    <div id="intro">
+      <h1 id="saludo">Hay un cielo esperándote</h1>
+      <div id="cuenta" role="timer"></div>
+      <p id="cuentaTxt"></p>
+    </div>
+    <div id="diez" hidden></div>
+    <div id="barra"><span id="chip"></span><button id="sonido" type="button" aria-pressed="true">Sonido: sí</button></div>
+  </div>
+  <div id="panel">
+    <div id="cab"><span>gracias_2027.py &gt; <b id="fn">inicio()</b></span><span id="fase"></span></div>
+    <div id="codigo" aria-hidden="true"><div id="marca"></div><div id="lineas"></div></div>
+    <div id="pie"><span>2026</span><i id="avance"></i><span>2027</span></div>
+    <div class="capa" id="antes">
+      <p id="invita">Sube el volumen. Lo que viene lo encendí pensando en ti.</p>
+      <button class="oro" id="encender" type="button">Encender el cielo</button>
+    </div>
+    <div class="capa fuera" id="despues">
+      <p id="dedica"></p>
+      <div class="firma"><small>Att:</small>Misho</div>
+      <div class="fila"><button class="oro" id="abrir" type="button">Abrir la carta</button><button id="otra" type="button">Ver otra vez</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#carta{padding:clamp(64px,12vh,120px) 22px;background:linear-gradient(#04070f,#071226e8 30%,#071226e8)}
+#carta>div{max-width:620px;margin:auto}
+#carta h2{margin-bottom:28px}
+#carta p+p{margin-top:1.05em}
+#carta p{font-size:clamp(19px,2.4vw,22px)}
+#carta .grande{font-style:italic;color:var(--oro);font-size:clamp(25px,4.4vw,34px);line-height:1.25;margin-block:1.3em;text-wrap:balance}
+#carta .firma{margin-top:34px;font-size:clamp(64px,14vw,92px);transform:rotate(-4deg);transform-origin:left}
+#carta .firma small{font-size:24px}
+</style>
+<section id="carta">
+  <div>
+    <h2 id="destino">Para ti, que te quedaste</h2>
+    <p>Antes de que los cohetes tapen todo, quería decirte algo que durante el año se me pasó decir: gracias.</p>
+    <p>Gracias por los mensajes que llegaron justo cuando hacían falta. Por las risas que me arreglaron el día. Por esos ratos en silencio en los que no tuve que explicar nada.</p>
+    <p class="grande">Este año tuvo noches oscuras, y en varias la luz la pusiste tú.</p>
+    <p>Hubo cosas que salieron bien, otras que dolieron y algunas que todavía estoy aprendiendo a soltar. Cuando miro atrás no me acuerdo tanto de lo que pasó, sino de quién estaba al lado. Y ahí estabas.</p>
+    <p>No sé qué traerá el 2027. Ojalá te traiga salud, trabajo que te guste, mesa llena y alguien que siempre te pregunte si ya llegaste a casa. Y si un día se te apaga algo, escríbeme. Ahora me toca a mí llevar el fósforo.</p>
+    <p>Feliz Año Nuevo. Con todo mi cariño,</p>
+    <div class="firma"><small>Att:</small>Misho</div>
+  </div>
+</section>
+
+<style>
+#uvas{padding:clamp(56px,10vh,110px) 20px;background:#071226e8}
+#uvas>div{max-width:980px;margin:auto;display:grid;gap:36px;align-items:center}
+@media(min-width:800px){#uvas>div{grid-template-columns:1fr 1fr}}
+#racimo{display:grid;justify-items:center}
+#racimo svg{width:120px;height:62px;margin-bottom:-14px;position:relative}
+#racimo .f{display:flex;margin-top:-9px}
+#racimo button{width:clamp(70px,20vw,84px);height:clamp(70px,20vw,84px);padding:0;margin:0 -3px;border-radius:50%;border:0;font:900 17px/1 "Alegreya Sans",sans-serif;color:#17300a;background:radial-gradient(circle at 34% 28%,#f8ffd9 0 7%,#cfe97c 20%,#8fbf3b 62%,#4f7d1e);transition:transform .3s,background .3s}
+#racimo button:hover{transform:scale(1.06)}
+#racimo button.comida{background:#0d1a33;color:var(--tenue);box-shadow:inset 0 0 0 1.5px #33456b;transform:scale(.9)}
+#racimo button.activa{box-shadow:0 0 0 3px var(--oro)}
+#deseo{min-height:9.6em;margin-top:22px}
+#deseo b{display:block;color:var(--oro);font-size:30px;line-height:1.1;font-weight:800;margin-bottom:8px}
+#deseo span{font-size:23px;line-height:1.35}
+#van{color:var(--tenue);font-size:17px;margin-top:6px}
+#fin{min-height:78vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:20px;padding:60px 20px;background:linear-gradient(#071226e8,#03050d66 40%)}
+#fin p{max-width:30em}
+</style>
+<section id="uvas">
+  <div>
+    <div>
+      <h2>Doce uvas, doce deseos para ti</h2>
+      <p id="van" role="status">Cómetelas una por una. Cada una es un mes.</p>
+      <p id="deseo" aria-live="polite"><b>Empieza por enero</b><span>O por la que se vea más dulce, aquí nadie te apura con las campanadas.</span></p>
+    </div>
+    <div id="racimo"></div>
+  </div>
+</section>
+<section id="fin">
+  <h2 id="cierre">Nos vemos en el 2027</h2>
+  <p>Toca cualquier parte de este cielo y lanza uno por alguien a quien extrañas, por alguien que llegó o por ti.</p>
+  <div class="firma"><small>Att:</small>Misho</div>
+  <button id="corazon" type="button">Lanzar un corazón</button>
+</section>
+</main>
+
+<script>
+{
+/* ========= LO QUE PUEDES CAMBIAR =========
+   Nombre de quien recibe: agrega #Nombre al final del enlace
+   (ejemplo: .../feliz-2027/#Andy  o  #Ana_Lucia)            */
+const DESEOS=[
+ ['Enero','Que arranques ligero. Lo que pesaba se queda en el 2026.'],
+ ['Febrero','Que la vuelta a la manzana con la maleta se convierta en un viaje de verdad.'],
+ ['Marzo','Que las lentejas en el bolsillo cumplan: que no falte y que alcance para compartir.'],
+ ['Abril','Que llueva afuera y adentro haya café, pan y buena conversación.'],
+ ['Mayo','Que abraces largo a tu familia, y que te abracen igual.'],
+ ['Junio','Que llegues a mitad de año con más motivos que cansancio.'],
+ ['Julio','Que bailes aunque no te sepas los pasos.'],
+ ['Agosto','Que lo que sembraste con paciencia por fin asome.'],
+ ['Septiembre','Que vuelva a florecer algo que dabas por perdido.'],
+ ['Octubre','Que tengas fe en los días en que no haya pruebas.'],
+ ['Noviembre','Que recuerdes sin que duela tanto a quienes ya no están.'],
+ ['Diciembre','Que nos encontremos otra vez aquí, mirando el mismo cielo.']];
+const CODIGO=[
+ [0,2.4,'subir','subiendo',`# la vida de un fuego artificial
+def subir(año=2026):
+    """Subimos como pudimos,
+    a ratos con miedo, nunca solos."""
+    impulso = familia + amigos + fe
+    return cielo.lanzar(impulso)
+`],
+ [2.4,3.5,'estallar','el estallido',`def estallar(cohete):
+    """Un año cabe en un segundo de luz."""
+    return [risa, llanto, abrazo] * 365
+`],
+ [3.5,4.9,'pintar','colores',`def pintar(personas):
+    """Cada color es alguien
+    que me acompañó este año."""
+    for alguien in personas:
+        cielo.encender(alguien.color)
+`],
+ [4.9,6.9,'llover_oro','lluvia de oro',`def llover_oro(gracias):
+    """Miles de chispas
+    y aún me faltan gracias."""
+    for detalle in año.detalles:
+        cielo.soltar(detalle, color="oro")
+`],
+ [6.9,10.4,'soltar','dejar caer',`def soltar(lo_que_pesa):
+    """Lo que dolió se apaga
+    antes de tocar el agua."""
+    while lo_que_pesa:
+        lo_que_pesa.caer()
+    return calma
+`],
+ [10.4,14.2,'reunir_luz','para ti',`def reunir_luz(quien):
+    """Lo que queda de la luz
+    se junta para decirte algo."""
+    escribir("Feliz Año Nuevo", 2027)
+    firmar("Att: Misho")
+    return quien.abrazar()
+`]];
+
+const $=i=>document.getElementById(i), R=Math.random, TAU=Math.PI*2;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let nombre='';
+try{nombre=(new URLSearchParams(location.search).get('para')||decodeURIComponent(location.hash.slice(1))).replace(/_/g,' ').trim().slice(0,28)}catch(e){}
+if(nombre){
+  $('saludo').textContent=nombre+', hay un cielo esperándote';
+  $('destino').textContent='Para '+nombre;
+  $('cierre').textContent='Nos vemos en el 2027, '+nombre;
+}
+$('dedica').textContent=(nombre?nombre+', gracias':'Gracias')+' por acompañarme en el 2026. Ojalá el 2027 te devuelva toda la luz que diste.';
+
+/* ---------- panel de código ---------- */
+const lineas=[];
+for(const [a,b,fn,fase,txt] of CODIGO){const l=txt.split('\n');l.forEach((s,i)=>lineas.push({t:a+(b-a)*.9*i/l.length,d:(b-a)*.8/l.length,fn,fase,s}))}
+let enDoc=false;
+$('lineas').innerHTML=lineas.map((l,i)=>{
+  let s=l.s.replace(/</g,'&lt;'),n=(s.match(/"""/g)||[]).length;
+  if(s[0]==='#')s=`<span class="c">${s}</span>`;
+  else if(n||enDoc){s=`<span class="s">${s}</span>`;if(n===1)enDoc=!enDoc}
+  else s=s.replace(/("[^"]*")|\b(def|for|in|return|while)\b/g,(m,q)=>q?`<span class="s">${m}</span>`:`<span class="k">${m}</span>`);
+  return `<div><u>${i+1}</u><span>${s}</span></div>`}).join('');
+const filas=[...$('lineas').children];let cur=-2;
+function pintaCodigo(t){
+  let i=-1;while(i+1<lineas.length&&lineas[i+1].t<=t)i++;
+  if(i>=0)filas[i].lastChild.style.clipPath=`inset(0 ${Math.max(0,100-100*(t-lineas[i].t)/lineas[i].d)}% 0 0)`;
+  const p=Math.round(Math.min(1,Math.max(0,t/14))*22);
+  $('avance').textContent='['+'#'.repeat(p)+'-'.repeat(22-p)+']';
+  if(i===cur)return;cur=i;
+  filas.forEach((f,j)=>{f.className=j<=i?'ya':'';if(j!==i)f.lastChild.style.clipPath=''});
+  $('lineas').style.transform=`translateY(${-21*Math.max(0,i)}px)`;
+  const l=lineas[Math.max(0,i)];$('fn').textContent=l.fn+'()';$('fase').textContent=l.fase;
+}
+
+/* ---------- sonido, todo generado aquí ---------- */
+let ac,mg,eco,ruido,suena=true,relojMel;
+function audio(){
+  if(ac){ac.resume();return}
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  ac=new A();mg=ac.createGain();mg.gain.value=suena?.8:0;
+  const c=ac.createDynamicsCompressor();mg.connect(c);c.connect(ac.destination);
+  eco=ac.createDelay(1);eco.delayTime.value=.33;const f=ac.createGain();f.gain.value=.34;eco.connect(f);f.connect(eco);eco.connect(mg);
+  ruido=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;
+}
+function soplo(t,dur,f0,f1,vol,tipo='lowpass',q=.7){
+  if(!ac)return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=ruido;b.type=tipo;b.Q.value=q;t+=ac.currentTime;
+  b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0006,t+dur);
+  s.connect(b);b.connect(g);g.connect(mg);s.start(t,R());s.stop(t+dur);
+}
+function bum(v=1){
+  if(!ac)return;soplo(0,1.5*(.6+v*.4),1400,60,.9*v);
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(34,t+.5);
+  g.gain.setValueAtTime(.9*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);g.connect(mg);o.start();o.stop(t+.8);
+}
+const chispea=(dur,n,v)=>{for(let i=0;i<n;i++)soplo(R()*dur,.03+R()*.05,3000+R()*5000,1500,v*(.3+R()),'bandpass',2)};
+function silbido(d){
+  if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(1700,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+d*.3);g.gain.exponentialRampToValueAtTime(.0005,t+d);
+  o.connect(g);g.connect(mg);o.start();o.stop(t+d);soplo(0,d,900,3000,.06,'bandpass',1.5);
+}
+function campana(t,midi,v,largo){
+  const f=440*2**((midi-69)/12);
+  for(const [m,a,l] of [[1,1,largo],[2,.28,largo*.6],[4.02,.1,.35]]){
+    const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*a,t+.008);g.gain.exponentialRampToValueAtTime(.0002,t+l);
+    o.connect(g);g.connect(mg);g.connect(eco);o.start(t);o.stop(t+l);
+  }
+}
+/* Auld Lang Syne, melodía tradicional escocesa de dominio público, en caja de música */
+const MEL=[60,1,65,1.5,65,.5,65,1,69,1,67,1.5,65,.5,67,1,69,1,65,1.5,65,.5,69,1,72,1,74,3,74,1,72,1.5,69,.5,69,1,65,1,67,1.5,65,.5,67,1,69,1,65,1.5,62,.5,62,1,60,1,65,3,
+ 74,1,72,1.5,69,.5,69,1,65,1,67,1.5,65,.5,67,1,74,1,72,1.5,69,.5,69,1,72,1,74,3,74,1,72,1.5,69,.5,69,1,65,1,67,1.5,65,.5,67,1,69,1,65,1.5,62,.5,62,1,60,1,65,3];
+const AC=[[53,57,60],[48,52,55],[53,57,60],[46,50,53],[53,57,60],[48,52,55],[46,50,53],[53,57,60]];
+function melodia(){
+  if(!ac)return;clearTimeout(relojMel);const q=.56,t0=ac.currentTime+.1;let b=0;
+  for(let i=0;i<MEL.length;i+=2){campana(t0+b*q,MEL[i]+12,.17,1.8);b+=MEL[i+1]}
+  for(let k=0;k<16;k++)AC[k%8].forEach((n,j)=>{campana(t0+(1+k*4+j)*q,n,.09,2.6)});
+  relojMel=setTimeout(melodia,(b*q+5)*1000);
+}
+$('sonido').onclick=()=>{suena=!suena;$('sonido').textContent='Sonido: '+(suena?'sí':'no');$('sonido').setAttribute('aria-pressed',suena);if(mg)mg.gain.value=suena?.8:0};
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+
+/* ---------- WebGL: cada chispa es un carácter ---------- */
+const cv=$('cielo'),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});
+const CH='@·.:*+x-o|=~^#♥1';           // 0 es un punto de luz suave
+const g=c=>CH.indexOf(c);
+const VS=`precision highp float;
+attribute vec4 a,b,c,d,e;
+uniform vec2 uR,uC;uniform float uS,uT,uN,uHy,uD,uM,uWh,uYaw,uG,uUse,uY,uLx,uLw;uniform vec3 uK1,uK2,uL;
+varying vec3 vC;varying float vG,vA;
+vec3 tinta(float i){return i<.5?vec3(1.,.72,.34):i<1.5?vec3(1.,.42,.42):i<2.5?vec3(.4,.87,.96):i<3.5?vec3(.47,.93,.66):vec3(.52,.3,.95);}
+void main(){
+  float k=e.x,h=1.,lum=1.,sz=d.z;vec3 col=c.rgb;vec2 px;vA=0.;vG=c.a;
+  if(uUse>.5)col=mix(uK1,uK2,c.r);
+  if(k<.5){px=vec2(a.x,uHy-a.y);lum=d.y*(.62+.38*sin(uN*d.x+d.w*40.));}
+  else if(k>3.5){
+    px=vec2(a.x+sin(uN*.8+d.w*30.)*3.,uHy+a.y);
+    float f=exp(-pow((a.x-uLx)/uLw,2.)),tw=pow(.5+.5*sin(uN*(1.5+d.w*3.)+d.w*90.),2.5);
+    col=vec3(.03,.055,.1)*(.5+tw)+uL*f*(.05+tw*.75);
+  }else{
+    vec3 p,v=b.xyz;
+    if(k<1.5){
+      float age=uT-a.w,fa=d.x<0.?age:d.x,since=age-fa,q=1.-exp(-b.w*max(fa,0.));
+      if(age<0.||since<0.){gl_Position=vec4(9.);gl_PointSize=0.;return;}
+      p=a.xyz+v*q;p.y-=e.w*(fa/b.w-q/(b.w*b.w))+since*e.w*.22;
+      h=d.x<0.?1.-age/d.y:1.-since/d.y;
+      if(d.x<0.)lum=.7+.5*sin(uN*18.+d.w*90.);
+    }else if(k<2.5){
+      float age=uT-a.w,q=1.-exp(-2.2*max(age,0.)),s=d.w;
+      p=v*q;float caida=max(0.,uT-7.2-s);p.y-=.13*caida*caida+.03*max(age,0.);
+      h=smoothstep(0.,.25,age)*(1.-smoothstep(7.4,10.6,uT+s*.9))*(.45+.55*sin(uN*9.+s*99.));
+      h=max(h,0.);
+      float j=smoothstep(10.5+s*1.3,12.5+s*1.3,uT);
+      if(j>0.){
+        vec3 o=vec3((e.y-uC.x)/uS,(uC.y-e.z)/uS,0.);
+        float gi=sin(j*3.1416)*(.25+s*.3);
+        p=mix(p,o,j)+vec3(cos(s*50.+j*4.),sin(s*50.+j*4.),0.)*gi;
+        float br=.72+.28*sin(uN*(1.+s*2.)+s*60.);
+        float barr=exp(-pow((e.y/uR.x-fract(uN*.16)*1.6+.3)*7.,2.));
+        h=mix(h,.55,j);lum=mix(lum,(br+barr*.9)*1.15,j);col=mix(col,tinta(e.w),j);sz=mix(sz,sz*a.x,j);
+      }
+    }
+    float y=k>1.5&&uT>11.?uYaw*(1.-smoothstep(11.,13.,uT)):uYaw,cy=cos(y),sy=sin(y);
+    p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);float per=5./(5.-p.z);p.xy*=per;sz*=per;
+    px=vec2(uC.x+p.x*uS,uC.y-p.y*uS);
+    if(h<=0.){gl_Position=vec4(9.);gl_PointSize=0.;return;}
+    if(abs(c.a-7.)<.5){vec2 w=vec2(v.x*cy+v.z*sy,v.y);vA=length(w)>.001?atan(w.y,w.x):1.57;}
+    vec3 bra=vec3(.5,.13,.04);
+    col=h>.55?mix(col,vec3(1.,.97,.9),(h-.55)*.8):mix(bra,col,h/.55);lum*=smoothstep(0.,.5,h)*uG;
+    if(uM>.5){px.y=uHy+max(0.,uHy-px.y)*uWh/uHy;px.x+=sin(px.y*.9+uN*2.6)*3.2;lum*=.2;}
+  }
+  px.y-=uY;vC=col*lum;
+  gl_Position=vec4(px.x/uR.x*2.-1.,1.-px.y/uR.y*2.,0.,1.);gl_PointSize=sz*uD*1.7;
+}`;
+const FS=`precision mediump float;varying vec3 vC;varying float vG,vA;uniform sampler2D uX;
+void main(){vec2 q=gl_PointCoord-.5;float s=sin(vA),c=cos(vA);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
+if(max(abs(q.x),abs(q.y))>.49)discard;q+=.5;
+vec4 t=texture2D(uX,vec2((mod(vG,8.)+q.x)/8.,(floor(vG/8.+.01)+q.y)/2.));
+gl_FragColor=vec4(vC*(t.r*1.15+t.g*.2),1.);}`;
+const VF=`attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
+const FF=`precision highp float;varying vec2 u;uniform vec2 uR,uC;uniform float uHy,uY,uS;uniform vec3 uL;
+void main(){vec2 x=u*uR;x.y+=uY;float h=clamp(x.y/uHy,0.,1.);
+vec3 c=mix(vec3(.008,.012,.035),vec3(.03,.055,.125),pow(h,3.));
+if(x.y>uHy)c=vec3(.01,.022,.05);
+float r=length(x-uC)/uS;c+=uL*(.13*exp(-r*r*.7)+.03*exp(-r*.8))*(x.y>uHy?.4:1.);
+c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5)-.5)/255.;gl_FragColor=vec4(c,1.);}`;
+let P,Q,W,H,D,hy,skyH,S,cx,cyp,buf={},grupos=[],plant=[],listo=false;
+const N=20;
+function prog(v,f){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}
+  gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const m=gl.getActiveUniform(p,i).name;u[m]=gl.getUniformLocation(p,m)}return{p,u}}
+function atlas(){
+  const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.globalCompositeOperation='lighter';x.textAlign='center';x.textBaseline='middle';x.font='600 44px "JetBrains Mono",Menlo,Consolas,monospace';
+  [...CH].forEach((s,i)=>{const X=i%8*64,Y=(i>>3)*64;x.save();x.beginPath();x.rect(X,Y,64,64);x.clip();
+    if(!i){const r=x.createRadialGradient(X+32,Y+32,0,X+32,Y+32,30);r.addColorStop(0,'#ff0');r.addColorStop(.14,'#990');r.addColorStop(.45,'#220');r.addColorStop(1,'#000');x.fillStyle=r;x.fillRect(X,Y,64,64)}
+    else{x.fillStyle='#f00';x.fillText(s,X+32,Y+34);x.shadowColor='#0f0';x.shadowBlur=16;x.shadowOffsetX=1000;x.fillText(s,X+32-1000,Y+34)}
+    x.restore()});
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+}
+const esfera=()=>{const z=R()*2-1,f=R()*TAU,r=Math.sqrt(1-z*z);return[r*Math.cos(f),z,r*Math.sin(f)]};
+const BL=[1,.95,.84],ORO=[1,.76,.36],PAL=[[.36,.55,1],[.36,.92,.6],[1,.36,.42],[.35,.87,.96],[1,.66,.25],[.7,.45,1],[1,.42,.72]];
+/* una estrella con su estela: la cabeza y las brasas que va soltando */
+function estrella(o,org,v,nace,{k=1.6,vida=3,col=BL,gl:gg='*',tam=8,est=8,grav=.16,bras=1.1,hasta=1.5}={}){
+  o.push(...org,nace,...v,k,...col,g(gg),-1,vida,tam,R(),1,0,0,grav);
+  for(let i=0;i<est;i++){const tb=hasta*((i+R())/est)**1.5;o.push(...org,nace,...v,k,...col,g(R()<.6?'-':R()<.5?'·':'+'),tb,bras*(.5+R()*.8),tam*.72,R(),1,0,0,grav)}
+}
+function sube(nombre,datos){const b=buf[nombre]||(buf[nombre]=gl.createBuffer());gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(datos),gl.STATIC_DRAW);return datos.length/N}
+function fijo(o,x,y,col,ch,br,tam,vel=0){o.push(x,y,0,0,0,0,0,0,...col,g(ch),vel,br,tam,R(),0,0,0,0)}
+
+function construye(){
+  W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,W>1400?1.5:2);cv.width=W*D;cv.height=H*D;
+  skyH=$('vista').offsetHeight;hy=skyH*.865;S=Math.min(W*.44,hy*.43);cx=W/2;cyp=hy*.47;
+  const px=Math.max(.9,Math.min(1.35,S/190));          // tamaño de carácter según pantalla
+  /* escenario */
+  let o=[];
+  for(let i=0;i<150;i++)fijo(o,R()*W,hy*(.25+R()*.75),[.7,.8,1],R()<.8?'·':'+',.2+R()*.45,4+R()*3,1+R()*2);
+  for(let c=0;c<3;c++){const am=hy*(.19-.045*c),f=R()*9,esc=W<700?1:1.7;   // cerros
+    for(let x=0;x<W;x+=4){const u=x/S/esc*(1+c*.35)+f,y=am*(.55+.28*Math.sin(u*1.3)+.16*Math.sin(u*3.1+2)+.07*Math.sin(u*7.7));
+      fijo(o,x,y,[.16,.24,.42],'^',.5-c*.08,5);
+      for(let j=0;j<2;j++){const k=R()**1.6;fijo(o,x+R()*4,y*(1-k),[.12,.19,.34],'·',.42*(1-k)+.06,4)}}}
+  for(let i=0;i<W*1.1;i++)fijo(o,R()*W,2+R()**2.4*hy*.062,R()<.7?[1,.8,.5]:[.6,.8,1],R()<.5?'·':':',.25+R()*.7,4+R()*2,R()*3);
+  const ty=hy*.25,dk=hy*.036,ap=Math.min(W*.31,hy*.72),az=[.2,.42,.72];
+  for(const s of [-1,1]){const X=cx+s*ap;
+    for(let y=0;y<ty;y+=3.2)for(const l of [-1,1])fijo(o,X+l*(ty*.045*(1.25-y/ty)+1.5),y,az,'|',.75,6);
+    for(const q of [.3,.62,.9])for(let x=-5;x<=5;x+=3)fijo(o,X+x,ty*q,az,'-',.7,5);
+    fijo(o,X,ty+4,[1,.2,.15],'@',1.1,17,3);
+    for(const l of [-1,1])for(let c=1;c<=17;c++){const ex=X+l*ap*c/17.5,y0=ty*(.48+.5*c/17),n=Math.hypot(ex-X,y0)/5.5;
+      for(let i=0;i<n;i++){const k=i/n;fijo(o,X+(ex-X)*k,y0+(dk-y0)*k,az,'·',.42,4.4)}}}
+  for(let x=0;x<W;x+=3)fijo(o,x,dk,az,'-',.9,5);
+  for(let x=0;x<W;x+=15)fijo(o,x,dk+4,[1,.82,.5],'@',.75,9,R());
+  const nF=sube('fijo',o);
+  o=[];const wa=skyH-hy,nW=Math.min(5200,W*wa/13);
+  for(let i=0;i<nW;i++){const y=R()**.8;o.push(R()*W,2+y*wa,0,0,0,0,0,0,1,1,1,g(R()<.6?'-':R()<.5?'~':'='),0,0,4.5+y*4,R(),4,0,0,0)}
+  const nA=sube('agua',o);
+
+  /* el gran fuego: unidades relativas al radio de la esfera */
+  grupos=[];const sueloY=-(hy-cyp)/S,B=2.4;
+  const GAN={cohete:.9,esfera:.62,colores:.95,satelites:.6,hilos:.42,sueltas:1,oro:.5};
+  const grupo=(n,d,t0,t1,refl)=>grupos.push({n,g:GAN[n],c:sube(n,d),t0,t1,refl});
+  o=[];for(let i=0;i<520;i++){const k=i/520,q=1-(1-k)**1.6,x=.05*Math.sin(5*k)*Math.sin(Math.PI*k);
+    o.push(x,sueloY*(1-q),0,.1+k*(B-.15),(R()-.5)*.09,-.12*R(),0,3,...(R()<.6?BL:ORO),g('|*·:'[i%4]),-1,.25+R()*.6,5*px+R()*4,R(),1,0,0,.1)}
+  grupo('cohete',o,0,B+1,1);
+  o=[];const nS=W<700?440:560,GA=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<nS;i++){const y=1-2*(i+.5)/nS,r=Math.sqrt(1-y*y),a=GA*i,m=.93+R()*.12;
+    estrella(o,[0,0,0],[r*Math.cos(a)*m,y*m,r*Math.sin(a)*m],B,{k:1.5,vida:3+R(),tam:8*px,est:11,bras:1.3,hasta:2})}
+  for(let i=0;i<14;i++)o.push(0,0,0,B,0,0,0,1,1,.97,.9,0,-1,.5+R()*.5,150+R()*60,R(),1,0,0,0);
+  grupo('esfera',o,B,B+5,1);
+  o=[];for(let i=0;i<17;i++){const d=esfera(),r=.25+.45*R(),c=[d[0]*r,d[1]*r,d[2]*r*.6],t=B+.5+i*.08,col=PAL[i%7];
+    for(let j=0;j<58;j++){const e=esfera();estrella(o,c,e.map(v=>v*.21),t,{k:3,vida:1.9+R()*.6,col,gl:'ox*+'[j%4],tam:7.5*px,est:3,bras:.9,hasta:.8,grav:.12})}}
+  grupo('colores',o,B+.5,B+5,1);
+  o=[];for(let i=0;i<(W<700?74:100);i++){const d=esfera(),r=.55+.5*R(),c=d.map(v=>v*r),t=B+1.3+R()*2.6,col=R()<.72?BL:PAL[i%7];
+    o.push(...c,t,0,0,0,1,...col,0,-1,.3,46*px,R(),1,0,0,0);
+    for(let j=0;j<22;j++){const e=esfera();estrella(o,c,e.map(v=>v*.18),t,{k:3.4,vida:.9+R()*.4,col,gl:'*',tam:6.5*px,est:4,bras:.6,hasta:.55,grav:.25})}}
+  grupo('satelites',o,B+1.3,B+6,1);
+  o=[];for(let i=0;i<150;i++){const a=R()*TAU,r=Math.sqrt(R())*1.02,x=r*Math.cos(a),z=r*Math.sin(a),y0=Math.sqrt(Math.max(0,1.06-r*r))*.62+.12,t=6.9+R()*1.1,vel=.5+R()*.18,n=46,lar=1.1+R()*.5;
+    for(let j=0;j<n;j++){const q=j/n*lar;o.push(x*(1+q*.09),y0-q,z,t+q/vel,0,0,0,1,...(R()<.75?BL:ORO),g(R()<.7?'|':':'),-1,1.5+R()*1.3,6.5*px,R(),1,0,0,.03)}}
+  grupo('hilos',o,6.9,13.6,1);
+  o=[];for(let i=0;i<190;i++){const d=esfera(),r=.5+.5*R();o.push(d[0]*r,d[1]*r*.7,d[2]*r,7+R()*2,d[0]*.15,0,0,1.4,...BL,g('*'),-1,2.6+R()*1.6,10*px,R(),1,0,0,.5+R()*.35)}
+  grupo('sueltas',o,7,13,1);
+
+  /* oro que llena la esfera y luego escribe el saludo */
+  const t=document.createElement('canvas');t.width=Math.ceil(W);t.height=Math.ceil(hy);const x=t.getContext('2d',{willReadFrequently:true});
+  const F='900 100px "Alegreya Sans","Arial Black",sans-serif',L=W/hy>1.15?['Feliz Año Nuevo','2027']:['Feliz','Año Nuevo','2027'];
+  x.font=F;x.textAlign='center';x.textBaseline='alphabetic';
+  const arriba=58,abajo=hy*.79,alto=abajo-arriba;
+  let tam=L.map((s,i)=>Math.min(W*.9,900)/x.measureText(s).width*100);
+  const tope=alto/(L.length*.86);tam=tam.map((v,i)=>Math.min(v,tope*(i===L.length-1?1.15:1)));
+  if(L.length===3)tam[0]=Math.min(tam[0],tam[1]*1.25);
+  const suma=tam.reduce((a,b)=>a+b*.84,0);let yy=arriba+(alto-suma)/2;const pts=[];
+  L.forEach((s,i)=>{yy+=tam[i]*.84;x.clearRect(0,0,t.width,t.height);x.font=F.replace('100',tam[i]|0);x.fillText(s,cx,yy-tam[i]*.08);
+    const im=x.getImageData(0,0,t.width,t.height).data,an=x.measureText(s).width;
+    for(let Y=0;Y<t.height;Y+=1)for(let X=0;X<t.width;X+=1)if(im[(Y*t.width+X)*4+3]>130)pts.push(X,Y,s==='2027'?1+Math.min(3,Math.max(0,Math.floor((X-cx+an/2)/an*4))):0)});
+  const nG=Math.min(W<700?15000:24000,Math.max(9000,pts.length/3/2.2)|0);
+  const paso=Math.sqrt(pts.length/3/nG),esc=Math.max(.62,Math.min(1.5,paso*2.3/(5.6*px)));
+  o=[];for(let i=0;i<nG;i++){const d=esfera(),r=1.06*Math.cbrt(R()),j=(((i+R())/nG*pts.length/3)|0)*3;
+    o.push(esc,0,0,4.5+R()*1.3+r*.3,d[0]*r,d[1]*r,d[2]*r,1,...(R()<.8?ORO:[1,.9,.66]),g(R()<.55?'-':'*+x·'[i%4]),0,0,5.6*px*(.8+R()*.5),R(),2,pts[j]+R(),pts[j+1]+R(),pts[j+2])}
+  grupo('oro',o,4.5,1e9,1);
+  grupos.nF=nF;grupos.nA=nA;
+
+  /* plantillas de los fuegos que se lanzan al tocar */
+  o=[];plant=[];const cola=()=>{for(let i=0;i<40;i++){const k=i/40;o.push(.03*Math.sin(k*9),-1.7*(1-k)**1.6,0,k*.75,0,-.05,0,3,0,0,0,g('|·'[i%2]),-1,.25+R()*.3,5,R(),1,0,0,.1)}
+    o.push(0,0,0,.75,0,0,0,1,0,0,0,0,-1,.35,70,R(),1,0,0,0)};
+  const plantilla=f=>{const i=o.length/N;cola();f();plant.push([i,o.length/N-i])};
+  const T=(v,mix,op)=>estrella(o,[0,0,0],v,.75,{col:[mix,0,0],tam:7.5,...op});
+  plantilla(()=>{for(let i=0;i<130;i++)T(esfera().map(v=>v*(.95+R()*.1)),R()<.25?1:0,{est:7,vida:1.7+R()*.6,bras:.8,hasta:1.1,grav:.25})});
+  plantilla(()=>{for(let i=0;i<90;i++)T(esfera(),0,{est:6,vida:1.7+R()*.5,bras:.8,hasta:1.1,grav:.25});for(let i=0;i<60;i++)T(esfera().map(v=>v*.45),1,{est:3,vida:2,grav:.25})});
+  plantilla(()=>{for(let i=0;i<70;i++){const a=i/70*TAU;T([Math.cos(a)*1.1,Math.sin(a)*.34,Math.sin(a)],1,{est:6,vida:2,grav:.2})}for(let i=0;i<70;i++)T(esfera().map(v=>v*.55),0,{est:4,vida:1.8,grav:.2})});
+  plantilla(()=>{for(let i=0;i<100;i++)T(esfera().map(v=>v*.95),0,{est:13,vida:2.6,bras:1.7,hasta:2.3,grav:.55,gl:'+'})});
+  plantilla(()=>{for(let i=0;i<120;i++){const a=i/120*TAU,s=Math.sin(a);T([s*s*s*1.05,(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/15.5,0],i%3?0:1,{est:5,vida:2.9,bras:1.2,hasta:1.2,grav:.1,gl:'♥',tam:10})}});
+  sube('plant',o);listo=true;
+}
+function ata(n){gl.bindBuffer(gl.ARRAY_BUFFER,buf[n]);'abcde'.split('').forEach((s,i)=>{const l=P.at[i];if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,80,i*16)})}
+
+/* ---------- función ---------- */
+const vivos=[];let t0=null,t=-1,hechos={},sigue=0,mx=0,yaw=0,terminado=false,scrollA=0;
+function lanza(x,y,{tam,tipo,a,b,brillo=1,pantalla=true}={}){
+  if(!gl||vivos.length>9)return;
+  const i=R()*7|0;vivos.push({x,y,n:performance.now()/1000,s:tam||Math.min(W,H)*(.15+R()*.08),p:tipo??(R()*4|0),a:a||PAL[i],b:b||(R()<.5?BL:PAL[(i+3)%7]),g:brillo,yaw:(R()-.5)*.7,pantalla,sono:false});
+  if(brillo>.7)silbido(.7);
+}
+function empieza(){
+  audio();t0=performance.now()/1000+.25;hechos={};terminado=false;sigue=0;cur=-2;clearTimeout(relojMel);
+  $('intro').classList.add('ido');$('antes').classList.add('fuera');$('despues').classList.add('fuera');
+  scrollTo({top:0,behavior:quieto?'auto':'smooth'});if(quieto)t0-=15;
+}
+const una=(k,c,f)=>{if(c&&!hechos[k]){hechos[k]=1;f()}};
+function sucesos(){
+  const reci=(a)=>t<a+1;
+  una('sil',t>0,()=>reci(0)&&silbido(2.3));
+  una('bum',t>2.4,()=>reci(2.4)&&bum(1));
+  una('col',t>2.95,()=>{if(reci(2.95))for(let i=0;i<7;i++)soplo(i*.17,.5,900,90,.25)});
+  una('sat',t>3.7,()=>reci(3.7)&&chispea(3,85,.16));
+  una('oro',t>6.2,()=>reci(6.2)&&chispea(4,70,.05));
+  una('mel',t>10.8,melodia);
+  una('fin',t>14.2,()=>{terminado=true;$('despues').classList.remove('fuera')});
+}
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function cuadro(ms){
+  requestAnimationFrame(cuadro);if(!listo)return;
+  const n=ms/1000,ahora=performance.now()/1000;t=t0===null?-1:ahora-t0;
+  if(t0!==null){sucesos();if(t<15.5)pintaCodigo(t)}
+  if(terminado&&!quieto&&scrollY<H*.7&&!document.hidden&&t>sigue){sigue=t+1.5+R()*2;const la=R()<.5;
+    lanza(W*(la?.04+R()*.24:.72+R()*.24),hy*(.1+R()*.5),{brillo:.55,pantalla:false,tam:Math.min(W*.2,hy*.2)*(.7+R()*.5)})}
+  yaw+=((t>0?Math.sin(t*.28)*.35:0)+mx*.25-yaw)*.05;
+  /* luz que cae sobre el agua */
+  const gi=t<0?0:t<2.4?.1*t/2.4:1.5*Math.exp(-(t-2.4)*.9)+.85*sm(4.6,5.8,t)*(1-sm(7.6,10.8,t))+.42*sm(11,13,t);
+  const ca=sm(3.2,5.5,t),L=[1*gi,(.95-.2*ca)*gi,(.85-.45*ca)*gi];let lx=cx,lw=S*(t>10.5?1.7:1.25);
+  for(const v of vivos){const e=ahora-v.n-.75;if(!v.pantalla&&e>0){const q=.4*Math.exp(-e*1.8);for(let i=0;i<3;i++)L[i]+=v.a[i]*q*.5}}
+  const Y=scrollY;
+  gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);gl.useProgram(Q.p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf.cuad);for(let i=0;i<5;i++)gl.disableVertexAttribArray(i);gl.enableVertexAttribArray(Q.l);gl.vertexAttribPointer(Q.l,2,gl.FLOAT,false,0,0);
+  let u=Q.u;gl.uniform2f(u.uR,W,H);gl.uniform2f(u.uC,cx,cyp);gl.uniform1f(u.uHy,hy);gl.uniform1f(u.uY,Y);gl.uniform1f(u.uS,S);gl.uniform3fv(u.uL,L);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(P.p);u=P.u;
+  gl.uniform2f(u.uR,W,H);gl.uniform1f(u.uN,n%1000);gl.uniform1f(u.uHy,hy);gl.uniform1f(u.uD,D);gl.uniform1f(u.uWh,skyH-hy);gl.uniform3fv(u.uL,L);gl.uniform1f(u.uLx,lx);gl.uniform1f(u.uLw,lw);
+  gl.uniform1f(u.uUse,0);gl.uniform1f(u.uM,0);gl.uniform1f(u.uG,1);gl.uniform1f(u.uY,Y);gl.uniform2f(u.uC,cx,cyp);gl.uniform1f(u.uS,S);gl.uniform1f(u.uT,t);gl.uniform1f(u.uYaw,yaw);
+  if(Y<skyH){
+    ata('fijo');gl.drawArrays(gl.POINTS,0,grupos.nF);ata('agua');gl.drawArrays(gl.POINTS,0,grupos.nA);
+    for(const q of grupos)if(t>=q.t0&&t<=q.t1){ata(q.n);gl.uniform1f(u.uG,q.g*(q.n==='oro'?1+.9*sm(11,13,t):1));gl.uniform1f(u.uM,0);gl.drawArrays(gl.POINTS,0,q.c);
+      if(q.refl){gl.uniform1f(u.uM,1);gl.drawArrays(gl.POINTS,0,q.n==='oro'?q.c:q.c/2|0)}}
+  }
+  gl.uniform1f(u.uM,0);
+  if(vivos.length){ata('plant');gl.uniform1f(u.uUse,1);
+    for(let i=vivos.length;i--;){const v=vivos[i],e=ahora-v.n;if(e>5){vivos.splice(i,1);continue}
+      if(e>.75&&!v.sono){v.sono=true;if(v.g>.7){bum(.4);chispea(.9,14,.07)}else if(Y<H*.5)bum(.07)}
+      gl.uniform1f(u.uY,v.pantalla?0:Y);gl.uniform2f(u.uC,v.x,v.y);gl.uniform1f(u.uS,v.s);gl.uniform1f(u.uT,e);gl.uniform1f(u.uG,v.g);gl.uniform1f(u.uYaw,v.p===4?0:v.yaw);
+      gl.uniform3fv(u.uK1,v.a);gl.uniform3fv(u.uK2,v.b);gl.drawArrays(gl.POINTS,...plant[v.p])}}
+}
+
+/* ---------- cuenta regresiva, hora de Perú ---------- */
+const META=Date.UTC(2027,0,1,5),dos=v=>String(v).padStart(2,'0');let antes=Date.now()<META;
+function reloj(){
+  const f=META-Date.now(),s=Math.ceil(f/1000);
+  if(s>0){const d=s/86400|0,h=(s%86400)/3600|0,m=(s%3600)/60|0,txt=(d?d+'d ':'')+(d||h?dos(h)+':':'')+dos(m)+':'+dos(s%60);
+    $('cuenta').textContent=txt;$('cuentaTxt').textContent='para el 2027, hora de Perú';$('chip').textContent=t0===null?'':'2027 en '+txt;
+    $('diez').hidden=s>10;$('diez').textContent=s;if(s<=10)$('intro').classList.add('ido');
+  }else{
+    $('diez').hidden=true;$('cuenta').textContent='Ya es 2027';$('cuentaTxt').textContent='y quise que lo empezaras con luz';$('chip').textContent='';
+    if(antes){antes=false;empieza()}
+  }
+}
+reloj();setInterval(reloj,250);
+
+/* ---------- uvas ---------- */
+const hojas='<svg viewBox="0 0 120 62" aria-hidden="true"><path d="M60 62C60 40 62 22 72 4" stroke="#8a6a3c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 44C38 50 14 42 6 18c20-8 44-2 54 26Z" fill="#3f8a4a"/><path d="M62 40c8-24 30-30 52-22-6 24-28 32-52 22Z" fill="#59a85a"/><path d="M12 21c18 4 34 10 47 22M108 20c-16 4-30 9-45 19" stroke="#2a6336" stroke-width="2" fill="none"/></svg>';
+let ix=0;$('racimo').innerHTML=hojas+[4,3,3,2].map(k=>'<div class="f">'+Array.from({length:k},()=>{const i=ix++;return`<button type="button" data-i="${i}" aria-label="Uva de ${DESEOS[i][0].toLowerCase()}">${DESEOS[i][0].slice(0,3)}</button>`}).join('')+'</div>').join('');
+const comidas=new Set();
+$('racimo').onclick=e=>{const b=e.target.closest('button');if(!b)return;audio();const i=+b.dataset.i,r=b.getBoundingClientRect();
+  document.querySelector('#racimo .activa')?.classList.remove('activa');b.classList.add('activa','comida');
+  const nueva=!comidas.has(i);comidas.add(i);
+  $('deseo').firstChild.textContent=DESEOS[i][0];$('deseo').lastChild.textContent=DESEOS[i][1];
+  const q=12-comidas.size;$('van').textContent=q?(q===1?'Te queda 1 uva.':'Te quedan '+q+' uvas.'):'Te las comiste todas. El año completo ya es tuyo.';
+  if(nueva&&!quieto)lanza(r.left+r.width/2,r.top+r.height/2,{tam:Math.min(W,H)*.2});
+  if(nueva&&!q)setTimeout(corazon,900)};
+function corazon(){lanza(W/2,H*.42,{tam:Math.min(W,H)*.36,tipo:4,a:[1,.36,.48],b:[1,.8,.55]})}
+
+$('encender').onclick=$('otra').onclick=empieza;
+$('abrir').onclick=()=>$('carta').scrollIntoView({behavior:quieto?'auto':'smooth'});
+$('corazon').onclick=()=>{audio();corazon()};
+for(const i of ['vista','fin'])$(i).addEventListener('click',e=>{if(e.target.closest('button'))return;audio();lanza(e.clientX,e.clientY)});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/innerWidth*2-1});
+window.cielo={ir(s){audio();if(t0===null)empieza();t0=performance.now()/1000-s}};
+
+/* ---------- arranque ---------- */
+async function arranca(){
+  if(!gl){$('saludo').textContent='Feliz Año Nuevo 2027';return}
+  P=prog(VS,FS);P.at='abcde'.split('').map(s=>gl.getAttribLocation(P.p,s));
+  Q=prog(VF,FF);Q.l=gl.getAttribLocation(Q.p,'p');
+  buf.cuad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf.cuad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const fu=Promise.all([document.fonts.load('900 40px "Alegreya Sans"','Año'),document.fonts.load('600 40px "JetBrains Mono"')]).catch(()=>{});
+  await Promise.race([fu,new Promise(r=>setTimeout(r,2500))]);
+  atlas();construye();requestAnimationFrame(cuadro);
+  fu.then(()=>{if(t<4){atlas();construye()}});
+  let re,w=W,h=$('vista').offsetHeight;addEventListener('resize',()=>{clearTimeout(re);re=setTimeout(()=>{
+    if(cv.clientWidth!==w||$('vista').offsetHeight!==h){w=cv.clientWidth;h=$('vista').offsetHeight;construye()}
+    else{H=cv.clientHeight;cv.height=H*D}},180)});
+}
+arranca();
+}
+</script>
+</body>
+</html>
